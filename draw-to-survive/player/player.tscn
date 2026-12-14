@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://player/player.gd" id="1_player"]
+[ext_resource type="SpriteFrames" path="res://assets/player/ninja_frog/player_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://weapons/player_weapon.gd" id="3_weapon"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_player"]
+size = Vector2(16, 22)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_player")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+sprite_frames = ExtResource("2_frames")
+animation = &"idle"
+autoplay = "idle"
+offset = Vector2(0, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_player")
+
+[node name="Weapon" type="Node2D" parent="."]
+visible = false
+position = Vector2(0, -11)
+script = ExtResource("3_weapon")
+
+[node name="Artwork" type="Sprite2D" parent="Weapon"]
+texture_filter = 1

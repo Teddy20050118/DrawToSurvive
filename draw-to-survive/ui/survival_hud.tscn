@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://ui/survival_hud.gd" id="1_hud"]
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansTC.ttf" id="2_attack_font"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_status"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+
+[sub_resource type="SystemFont" id="SystemFont_interface"]
+font_names = PackedStringArray("Microsoft JhengHei", "Noto Sans CJK TC", "PingFang TC")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_recovery_track"]
+bg_color = Color(0.078, 0.118, 0.184, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.20, 0.30, 0.43, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_recovery_fill"]
+content_margin_top = 0.0
+bg_color = Color(0.26, 0.56, 0.86, 1)
+border_width_top = 1
+border_color = Color(0.58, 0.83, 1.0, 1)
+
+[sub_resource type="Theme" id="Theme_attack_recovery"]
+default_font = ExtResource("2_attack_font")
+default_font_size = 11
+Label/colors/font_color = Color(0.91, 0.96, 1.0, 1)
+Label/colors/font_outline_color = Color(0.06, 0.09, 0.16, 1)
+Label/constants/outline_size = 1
+ProgressBar/styles/background = SubResource("StyleBoxFlat_recovery_track")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_recovery_fill")
+
+[sub_resource type="Theme" id="Theme_game_over"]
+default_font = SubResource("SystemFont_interface")
+default_font_size = 13
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_card"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.125, 0.096, 0.144, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.57, 0.46, 0.57, 1)
+shadow_color = Color(0.055, 0.045, 0.069, 0.65)
+shadow_size = 3
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_restart"]
+bg_color = Color(0.36, 0.18, 0.29, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_restart_hover"]
+bg_color = Color(0.46, 0.24, 0.37, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_restart_pressed"]
+bg_color = Color(0.28, 0.14, 0.23, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_restart_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.8, 0.6, 0.68, 1)
+
+[node name="SurvivalHUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_hud")
+
+[node name="Status" type="PanelContainer" parent="."]
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 7.0
+offset_bottom = 7.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_status")
+
+[node name="StatusRows" type="VBoxContainer" parent="Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="Readout" type="HBoxContainer" parent="Status/StatusRows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Hearts" type="HBoxContainer" parent="Status/StatusRows/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+texture_filter = 1
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="HeartOne" type="TextureRect" parent="Status/StatusRows/Readout/Hearts"]
+custom_minimum_size = Vector2(22, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="HeartTwo" type="TextureRect" parent="Status/StatusRows/Readout/Hearts"]
+custom_minimum_size = Vector2(22, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="HeartThree" type="TextureRect" parent="Status/StatusRows/Readout/Hearts"]
+custom_minimum_size = Vector2(22, 20)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+
+[node name="Clock" type="Label" parent="Status/StatusRows/Readout"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.91, 0.83, 0.88, 1)
+theme_override_colors/font_outline_color = Color(0.099, 0.079, 0.118, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 11
+text = "00:00"
+
+[node name="AttackBars" type="VBoxContainer" parent="Status/StatusRows"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme = SubResource("Theme_attack_recovery")
+theme_override_constants/separation = 1
+
+[node name="PrimaryAttack" type="HBoxContainer" parent="Status/StatusRows/AttackBars"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="Status/StatusRows/AttackBars/PrimaryAttack"]
+layout_mode = 2
+mouse_filter = 2
+text = "左鍵 普攻"
+
+[node name="PrimaryRecovery" type="ProgressBar" parent="Status/StatusRows/AttackBars/PrimaryAttack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
+[node name="SpecialAttack" type="HBoxContainer" parent="Status/StatusRows/AttackBars"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="Label" type="Label" parent="Status/StatusRows/AttackBars/SpecialAttack"]
+layout_mode = 2
+mouse_filter = 2
+text = "右鍵 特攻"
+
+[node name="SpecialRecovery" type="ProgressBar" parent="Status/StatusRows/AttackBars/SpecialAttack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(68, 7)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+value = 1.0
+show_percentage = false
+
+[node name="WaveStatus" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -152.0
+offset_top = 8.0
+offset_right = -12.0
+offset_bottom = 42.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.94, 0.87, 1)
+theme_override_colors/font_outline_color = Color(0.099, 0.079, 0.118, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = SubResource("SystemFont_interface")
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 2
+
+[node name="GameOver" type="ColorRect" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.055, 0.038, 0.068, 0.72)
+theme = SubResource("Theme_game_over")
+
+[node name="Center" type="CenterContainer" parent="GameOver"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Card" type="PanelContainer" parent="GameOver/Center"]
+custom_minimum_size = Vector2(162, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_card")
+
+[node name="Content" type="VBoxContainer" parent="GameOver/Center/Card"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Title" type="Label" parent="GameOver/Center/Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.89, 0.91, 1)
+theme_override_font_sizes/font_size = 17
+text = "你倒下了"
+horizontal_alignment = 1
+
+[node name="Result" type="Label" parent="GameOver/Center/Card/Content"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.83, 0.73, 0.81, 1)
+horizontal_alignment = 1
+
+[node name="Restart" type="Button" parent="GameOver/Center/Card/Content"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 22)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/normal = SubResource("StyleBoxFlat_restart")
+theme_override_styles/hover = SubResource("StyleBoxFlat_restart_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_restart_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_restart_focus")
+text = "重新開始"

@@ -1,0 +1,85 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://world/wooden_crate.tscn" id="1_crate"]
+[ext_resource type="Texture2D" path="res://assets/terrain/decor/flag.png" id="2_flag"]
+[ext_resource type="Texture2D" path="res://assets/terrain/decor/chain.png" id="3_chain"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_chain_link"]
+atlas = ExtResource("3_chain")
+region = Rect2(2, 2, 4, 4)
+filter_clip = true
+
+[node name="Landmarks" type="Node2D"]
+
+[node name="TrailCrate" parent="." instance=ExtResource("1_crate")]
+position = Vector2(132, 214)
+
+[node name="SupplyCrates" type="Node2D" parent="."]
+position = Vector2(384, 214)
+
+[node name="Left" parent="SupplyCrates" instance=ExtResource("1_crate")]
+position = Vector2(-11, 0)
+
+[node name="Right" parent="SupplyCrates" instance=ExtResource("1_crate")]
+position = Vector2(9, 0)
+
+[node name="Top" parent="SupplyCrates" instance=ExtResource("1_crate")]
+position = Vector2(-3, -20)
+
+[node name="Flag" type="Sprite2D" parent="."]
+position = Vector2(570, 224)
+texture = ExtResource("2_flag")
+offset = Vector2(0, -32)
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 64)
+region_filter_clip_enabled = true
+
+[node name="HillCrate" parent="." instance=ExtResource("1_crate")]
+position = Vector2(756, 198)
+
+[node name="RuinChains" type="Node2D" parent="."]
+
+[node name="GateLeft" type="TextureRect" parent="RuinChains"]
+offset_left = 1191.0
+offset_top = 197.0
+offset_right = 1195.0
+offset_bottom = 213.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_chain_link")
+stretch_mode = 1
+
+[node name="GateRight" type="TextureRect" parent="RuinChains"]
+offset_left = 1306.0
+offset_top = 197.0
+offset_right = 1310.0
+offset_bottom = 217.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_chain_link")
+stretch_mode = 1
+
+[node name="Overlook" type="TextureRect" parent="RuinChains"]
+offset_left = 1492.0
+offset_top = 165.0
+offset_right = 1496.0
+offset_bottom = 201.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_chain_link")
+stretch_mode = 1
+
+[node name="CourtyardLeft" type="TextureRect" parent="RuinChains"]
+offset_left = 1752.0
+offset_top = 181.0
+offset_right = 1756.0
+offset_bottom = 213.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_chain_link")
+stretch_mode = 1
+
+[node name="CourtyardRight" type="TextureRect" parent="RuinChains"]
+offset_left = 1892.0
+offset_top = 181.0
+offset_right = 1896.0
+offset_bottom = 205.0
+mouse_filter = 2
+texture = SubResource("AtlasTexture_chain_link")
+stretch_mode = 1

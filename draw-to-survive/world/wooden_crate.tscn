@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/terrain/decor/wooden_crate.png" id="1_crate"]
+[ext_resource type="Script" path="res://world/wooden_crate.gd" id="2_push"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crate"]
+size = Vector2(20, 20)
+
+[node name="WoodenCrate" type="CharacterBody2D"]
+collision_layer = 9
+collision_mask = 7
+script = ExtResource("2_push")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_crate")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_crate")

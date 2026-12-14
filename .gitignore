@@ -1,0 +1,25 @@
+# Secrets: API keys live in a local .env (THU_API_KEY)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Godot 4
+.godot/
+.import/
+/android/
+export_presets.cfg
+*.translation
+mono_crash.*.json
+
+# Raw third-party asset packs (license forbids redistributing them standalone)
+/assests/
+/outputs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,580 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://forge/weapon_forge.gd" id="1_forge"]
+[ext_resource type="Script" path="res://forge/sketch_canvas.gd" id="2_canvas"]
+[ext_resource type="Script" path="res://forge/thu_weapon_api.gd" id="3_api"]
+
+[ext_resource type="FontFile" path="res://assets/fonts/NotoSansTC.ttf" id="4_noto_tc"]
+[ext_resource type="Script" path="res://forge/forge_display.gd" id="5_display"]
+
+[sub_resource type="FontVariation" id="FontVariation_body"]
+base_font = ExtResource("4_noto_tc")
+spacing_top = -1
+spacing_bottom = -2
+variation_opentype = {2003265652: 440}
+
+[sub_resource type="FontVariation" id="FontVariation_title"]
+base_font = ExtResource("4_noto_tc")
+variation_opentype = {2003265652: 720}
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_sidebar"]
+content_margin_left = 9.0
+content_margin_top = 5.0
+content_margin_right = 9.0
+content_margin_bottom = 5.0
+bg_color = Color(0.1529, 0.2118, 0.1804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3686, 0.4196, 0.3608, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_board"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2196, 0.2824, 0.2353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5137, 0.5647, 0.4706, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_button"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2078, 0.2627, 0.2275, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4078, 0.4745, 0.4118, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2588, 0.3255, 0.2784, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.5922, 0.6353, 0.5451, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_pressed"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.149, 0.2039, 0.1686, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6118, 0.6549, 0.549, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_disabled"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1569, 0.2078, 0.1804, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2745, 0.3412, 0.2902, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_primary"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.3961, 0.2902, 0.1961, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.7059, 0.5843, 0.3961, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_enter"]
+content_margin_left = 9.0
+content_margin_top = 3.0
+content_margin_right = 9.0
+content_margin_bottom = 4.0
+bg_color = Color(0.2941, 0.3529, 0.2353, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.6471, 0.6745, 0.4706, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
+draw_center = false
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.949, 0.8784, 0.6314, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat_track"]
+bg_color = Color(0.0941, 0.1569, 0.1255, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2588, 0.3373, 0.2824, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_stat_fill"]
+bg_color = Color(0.5333, 0.5961, 0.4118, 1)
+border_width_top = 1
+content_margin_top = 0.0
+border_color = Color(0.6196, 0.6706, 0.4784, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_popup"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1608, 0.2196, 0.1843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4902, 0.549, 0.4706, 1)
+anti_aliasing = false
+shadow_color = Color(0.0667, 0.1098, 0.0902, 0.7882)
+shadow_size = 1
+shadow_offset = Vector2(0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_preview"]
+content_margin_left = 3.0
+content_margin_top = 2.0
+content_margin_right = 3.0
+content_margin_bottom = 2.0
+bg_color = Color(0.1059, 0.1647, 0.1373, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.2627, 0.3333, 0.2824, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxLine" id="StyleBox_separator"]
+color = Color(0.294, 0.363, 0.310, 1)
+
+[sub_resource type="Theme" id="Theme_forge"]
+default_font = SubResource("FontVariation_body")
+default_font_size = 12
+Button/colors/font_color = Color(0.9569, 0.9255, 0.8431, 1)
+Button/colors/font_hover_color = Color(1, 0.949, 0.7804, 1)
+Button/colors/font_focus_color = Color(1, 0.949, 0.7804, 1)
+Button/colors/font_pressed_color = Color(0.9569, 0.9255, 0.8431, 1)
+Button/colors/font_disabled_color = Color(0.6118, 0.6588, 0.6039, 1)
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("StyleBox_disabled")
+Button/styles/focus = SubResource("StyleBox_focus")
+Button/styles/hover = SubResource("StyleBox_hover")
+Button/styles/normal = SubResource("StyleBox_button")
+Button/styles/pressed = SubResource("StyleBox_pressed")
+OptionButton/colors/font_color = Color(0.9569, 0.9255, 0.8431, 1)
+OptionButton/colors/font_hover_color = Color(1, 0.949, 0.7804, 1)
+OptionButton/colors/font_focus_color = Color(1, 0.949, 0.7804, 1)
+OptionButton/colors/font_pressed_color = Color(0.9569, 0.9255, 0.8431, 1)
+OptionButton/colors/font_disabled_color = Color(0.6118, 0.6588, 0.6039, 1)
+OptionButton/constants/outline_size = 0
+OptionButton/styles/disabled = SubResource("StyleBox_disabled")
+OptionButton/styles/focus = SubResource("StyleBox_focus")
+OptionButton/styles/hover = SubResource("StyleBox_hover")
+OptionButton/styles/normal = SubResource("StyleBox_button")
+OptionButton/styles/pressed = SubResource("StyleBox_pressed")
+OptionButton/constants/arrow_margin = 9
+OptionButton/constants/modulate_arrow = 1
+Label/colors/font_color = Color(0.9255, 0.9059, 0.8314, 1)
+ProgressBar/styles/background = SubResource("StyleBox_stat_track")
+ProgressBar/styles/fill = SubResource("StyleBox_stat_fill")
+HSeparator/constants/separation = 2
+HSeparator/styles/separator = SubResource("StyleBox_separator")
+PopupMenu/colors/font_color = Color(0.9569, 0.9255, 0.8431, 1)
+PopupMenu/colors/font_hover_color = Color(1, 0.949, 0.7804, 1)
+PopupMenu/constants/v_separation = 6
+PopupMenu/styles/hover = SubResource("StyleBox_hover")
+PopupMenu/styles/panel = SubResource("StyleBox_popup")
+
+[node name="WeaponForge" type="Control"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_filter = 2
+theme = SubResource("Theme_forge")
+script = ExtResource("1_forge")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.098, 0.1451, 0.1216, 1)
+
+[node name="Frame" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 9
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 10
+
+[node name="Rows" type="VBoxContainer" parent="Frame"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Header" type="HBoxContainer" parent="Frame/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Frame/Rows/Header"]
+layout_mode = 2
+mouse_filter = 2
+text = "武器工坊"
+theme_override_colors/font_color = Color(0.9608, 0.8902, 0.702, 1)
+theme_override_font_sizes/font_size = 23
+theme_override_fonts/font = SubResource("FontVariation_title")
+theme_override_colors/font_shadow_color = Color(0.0588, 0.1059, 0.0863, 1)
+theme_override_constants/shadow_offset_y = 1
+
+[node name="Subtitle" type="Label" parent="Frame/Rows/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "描繪武器輪廓，將尖端朝右。"
+theme_override_colors/font_color = Color(0.7529, 0.7961, 0.7412, 1)
+
+[node name="TypeSelector" type="HBoxContainer" parent="Frame/Rows/Header"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="TypeLabel" type="Label" parent="Frame/Rows/Header/TypeSelector"]
+layout_mode = 2
+mouse_filter = 2
+text = "武器類型"
+theme_override_colors/font_color = Color(0.7529, 0.7961, 0.7412, 1)
+
+[node name="WeaponType" type="OptionButton" parent="Frame/Rows/Header/TypeSelector"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(99, 26)
+layout_mode = 2
+text = "自動辨識"
+fit_to_longest_item = false
+allow_reselect = true
+
+[node name="Workbench" type="HBoxContainer" parent="Frame/Rows"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_constants/separation = 10
+
+[node name="Drawing" type="VBoxContainer" parent="Frame/Rows/Workbench"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="DrawingTools" type="HBoxContainer" parent="Frame/Rows/Workbench/Drawing"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Instruction" type="Label" parent="Frame/Rows/Workbench/Drawing/DrawingTools"]
+layout_mode = 2
+mouse_filter = 2
+text = "左鍵繪圖　右鍵擦除"
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7529, 0.7961, 0.7412, 1)
+
+[node name="ClearSketch" type="Button" parent="Frame/Rows/Workbench/Drawing/DrawingTools"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "清除"
+disabled = true
+custom_minimum_size = Vector2(0, 26)
+
+[node name="Board" type="PanelContainer" parent="Frame/Rows/Workbench/Drawing"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_board")
+
+[node name="SketchCanvas" type="Control" parent="Frame/Rows/Workbench/Drawing/Board"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(216, 110)
+layout_mode = 2
+mouse_default_cursor_shape = 3
+script = ExtResource("2_canvas")
+
+[node name="Sidebar" type="PanelContainer" parent="Frame/Rows/Workbench"]
+custom_minimum_size = Vector2(166, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_sidebar")
+
+[node name="Stats" type="VBoxContainer" parent="Frame/Rows/Workbench/Sidebar"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="AttributesHeader" type="HBoxContainer" parent="Frame/Rows/Workbench/Sidebar/Stats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 5
+
+[node name="AttributesHeading" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/AttributesHeader"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+text = "武器屬性"
+theme_override_colors/font_color = Color(0.901961, 0.807843, 0.584314, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="StatScale" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/AttributesHeader"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+text = "各項 1–10 分"
+theme_override_colors/font_color = Color(0.8235, 0.8667, 0.7255, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="Properties" type="GridContainer" parent="Frame/Rows/Workbench/Sidebar/Stats"]
+layout_mode = 2
+mouse_filter = 2
+columns = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 1
+
+[node name="AttackLabel" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+mouse_filter = 2
+text = "攻擊"
+
+[node name="Attack" type="ProgressBar" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 7)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="AttackValue" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(16, 0)
+text = "—"
+horizontal_alignment = 2
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.941176, 0.862745, 0.650980, 1)
+
+[node name="SpeedLabel" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+mouse_filter = 2
+text = "攻速"
+
+[node name="Speed" type="ProgressBar" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 7)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="SpeedValue" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(16, 0)
+text = "—"
+horizontal_alignment = 2
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.941176, 0.862745, 0.650980, 1)
+
+[node name="ReachLabel" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+mouse_filter = 2
+text = "距離"
+
+[node name="Reach" type="ProgressBar" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 7)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+max_value = 10.0
+step = 1.0
+show_percentage = false
+
+[node name="ReachValue" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/Properties"]
+layout_mode = 2
+mouse_filter = 2
+custom_minimum_size = Vector2(16, 0)
+text = "—"
+horizontal_alignment = 2
+unique_name_in_owner = true
+theme_override_colors/font_color = Color(0.941176, 0.862745, 0.650980, 1)
+
+[node name="PartingLine" type="HSeparator" parent="Frame/Rows/Workbench/Sidebar/Stats"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="ResultSummary" type="HBoxContainer" parent="Frame/Rows/Workbench/Sidebar/Stats"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="PreviewPanel" type="PanelContainer" parent="Frame/Rows/Workbench/Sidebar/Stats/ResultSummary"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBox_preview")
+
+[node name="ResultArt" type="TextureRect" parent="Frame/Rows/Workbench/Sidebar/Stats/ResultSummary/PreviewPanel"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(60, 23)
+layout_mode = 2
+mouse_filter = 2
+texture_filter = 1
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultMeta" type="VBoxContainer" parent="Frame/Rows/Workbench/Sidebar/Stats/ResultSummary"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+alignment = 1
+theme_override_constants/separation = 1
+
+[node name="ResultHeading" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/ResultSummary/ResultMeta"]
+layout_mode = 2
+mouse_filter = 2
+text = "製作結果"
+theme_override_colors/font_color = Color(0.7765, 0.8118, 0.7294, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="ResultEffect" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats/ResultSummary/ResultMeta"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+clip_text = true
+theme_override_colors/font_color = Color(0.956863, 0.874510, 0.654902, 1)
+theme_override_font_sizes/font_size = 11
+
+[node name="ResultName" type="Label" parent="Frame/Rows/Workbench/Sidebar/Stats"]
+layout_mode = 2
+mouse_filter = 1
+text = "尚未製作"
+unique_name_in_owner = true
+clip_text = true
+text_overrun_behavior = 3
+theme_override_colors/font_color = Color(0.956863, 0.874510, 0.654902, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Status" type="Label" parent="Frame/Rows"]
+layout_mode = 2
+mouse_filter = 2
+text = ""
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 29)
+autowrap_mode = 2
+max_lines_visible = 2
+vertical_alignment = 1
+theme_override_font_sizes/font_size = 11
+theme_override_constants/line_spacing = 1
+
+[node name="Actions" type="HBoxContainer" parent="Frame/Rows"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 7
+
+[node name="Analyze" type="Button" parent="Frame/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "AI 分析並製作"
+size_flags_horizontal = 3
+disabled = true
+theme_override_styles/normal = SubResource("StyleBox_primary")
+custom_minimum_size = Vector2(0, 26)
+
+[node name="LocalPlay" type="Button" parent="Frame/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "本機試玩"
+size_flags_horizontal = 3
+disabled = true
+custom_minimum_size = Vector2(0, 26)
+
+[node name="EnterGame" type="Button" parent="Frame/Rows/Actions"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "進入遊戲"
+size_flags_horizontal = 3
+disabled = true
+theme_override_styles/normal = SubResource("StyleBox_enter")
+custom_minimum_size = Vector2(0, 26)
+
+[node name="WeaponAPI" type="Node" parent="."]
+script = ExtResource("3_api")
+
+[node name="ForgeDisplay" type="Node" parent="."]
+script = ExtResource("5_display")
